@@ -12,39 +12,57 @@ Current capabilities include:
 - Functions and recursion
 - Nested functions
 - Static type checking
-- Arrays
-- Matrices
+- Structs
+- Enums
+- Traits / Interfaces
+- Generics
+- Closures
+- Lambdas
+- Pattern matching
+- Type inference
+- Default immutability
+- References
+- Managed pointers
 - Import / Export system
 - Interactive REPL
+- Arrays
+- Matrices
+- Collections
+- Stream I/O
+- Option / Result error handling
 - BigInt arbitrary-precision integers
 - BigFloat arbitrary-precision floating point numbers
+- BigComplex arbitrary-precision complex numbers
 - Built-in mathematical library
 - Built-in string manipulation library
 - Compound assignment operators
 - Bitwise operations
+- Python Bridge
 - Custom virtual machine execution
 
 EPOK currently supports:
 
-```text
 bool
+char
 int
 float
 string
 bigint
 bigfloat
-```
+complex
+bigcomplex
 
-as well as:
+Collections:
 
-```text
-if
-else
-while
-for
-break
-continue
-```
+array<T>
+matrix<T>
+
+List<T>
+HashMap<K,V>
+HashSet<T>
+Queue<T>
+Stack<T>
+Deque<T>
 
 and the following arithmetic operators:
 
@@ -136,43 +154,30 @@ Exit the REPL:
 
 ## Stability
 
-EPOK has been extensively tested and currently includes more than 700 automated tests.
+EPOK has been extensively tested and currently includes more than 1790 automated tests.
 
-Despite this, the language is still under active development and bugs may exist. Parser edge cases, runtime issues, unhandled exceptions and uncovered `NoneType` situations are still possible.
+The project includes parser fuzz testing, runtime fuzz testing and a large regression suite covering modules, generics, collections, stream I/O, traits, pattern matching and arbitrary-precision arithmetic.
+
+Despite this, the language is still under active development and bugs may exist.
 
 ## Current Release
 
 Public Version:
 
 ```text
-EPOK Bonsai Mini 1.0
-```
-
-Codename:
-
-```text
-SERISSA
+EPOK Bonsai 2.0
 ```
 
 Release Date:
 
 ```text
-October 27, 2026
+December 1, 2026
 ```
 
 Internal Version:
 
 ```text
-0.3.8.0
-```
-
-Current issues:
-
-```text
-BIGFLOAT and BIGINT
-
-bigfloat precision appears capped around 28 digits.
-Possible Decimal context precision issue.
+0.4.0.0
 ```
 
 ## License
