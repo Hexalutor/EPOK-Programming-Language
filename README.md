@@ -1,47 +1,74 @@
-# EPOK
+<h1>EPOK</h1>
 
-EPOK is an experimental general-purpose programming language built entirely from scratch.
+<p>
+EPOK is general-purpose programming language built entirely from scratch.
+</p>
 
-The project was created as a long-term exploration of programming language design, interpreters, type systems, virtual machines and arbitrary-precision arithmetic. Rather than being built on top of an existing language runtime, EPOK implements its own lexer, parser, type checker, intermediate representation generator and virtual machine.
+<p>
+Originally created as an exploration of simplicity and arbitrary-precision mathematics, EPOK has evolved into a complete native language platform featuring a custom lexer, parser, type checker, SSA-based compilation pipeline, native backend, runtime-loadable modules, package management system, and standalone distribution toolchain.
+</p>
 
-The language aims to remain simple, readable and educational while providing features usually found in significantly larger projects.
+<p>
+Unlike previous generations of the project, EPOK 3.0 WS no longer relies on virtual machine execution as its primary runtime model. Programs are compiled through the native backend and executed directly as native Windows applications.
+</p>
 
-Current capabilities include:
+<p>
+The language is designed to remain simple, readable, and educational while providing features typically found only in significantly larger language ecosystems.
+</p>
 
-- Variables and constants
-- Functions and recursion
-- Nested functions
-- Static type checking
-- Structs
-- Enums
-- Traits / Interfaces
-- Generics
-- Closures
-- Lambdas
-- Pattern matching
-- Type inference
-- Default immutability
-- References
-- Managed pointers
-- Import / Export system
-- Interactive REPL
-- Arrays
-- Matrices
-- Collections
-- Stream I/O
-- Option / Result error handling
-- BigInt arbitrary-precision integers
-- BigFloat arbitrary-precision floating point numbers
-- BigComplex arbitrary-precision complex numbers
-- Built-in mathematical library
-- Built-in string manipulation library
-- Compound assignment operators
-- Bitwise operations
-- Python Bridge
-- Custom virtual machine execution
+<h2>Current Capabilities</h2>
 
-EPOK currently supports:
+<ul>
+    <li>Variables and constants</li>
+    <li>Functions and recursion</li>
+    <li>Nested functions</li>
+    <li>Static type checking</li>
+    <li>Structs</li>
+    <li>Enums</li>
+    <li>Traits / Interfaces</li>
+    <li>Generics</li>
+    <li>Closures</li>
+    <li>Lambdas</li>
+    <li>Pattern matching</li>
+    <li>Type inference</li>
+    <li>Default immutability</li>
+    <li>References</li>
+    <li>Managed pointers</li>
+    <li>Import / Export system</li>
+    <li>Native runtime-loadable module system</li>
+    <li>EPKI interface metadata</li>
+    <li>Arrays</li>
+    <li>Matrices</li>
+    <li>Collections</li>
+    <li>Stream I/O</li>
+    <li>Option / Result error handling</li>
+    <li>BigInt arbitrary-precision integers</li>
+    <li>BigFloat arbitrary-precision floating-point numbers</li>
+    <li>BigComplex arbitrary-precision complex numbers</li>
+    <li>Built-in mathematical library</li>
+    <li>Built-in string manipulation library</li>
+    <li>Compound assignment operators</li>
+    <li>Bitwise operations</li>
+    <li>Python Bridge (optional)</li>
+    <li>Native concurrency primitives</li>
+    <li>Native executable generation</li>
+    <li>Native DLL module generation</li>
+    <li>Runtime module loading</li>
+</ul>
 
+<h2>Native Module System</h2>
+
+<p>
+EPOK modules are first-class deployable units. A single source file may define multiple independently compiled native modules, each producing its own binary artifact and typed EPKI interface metadata.
+</p>
+
+<p>
+Modules may be loaded dynamically at runtime while preserving compile-time type checking of exported interfaces.
+</p>
+
+<h2>Supported Types</h2>
+
+<pre>
 bool
 char
 int
@@ -51,33 +78,36 @@ bigint
 bigfloat
 complex
 bigcomplex
+</pre>
 
-Collections:
+<h2>Collections</h2>
 
-array<T>
-matrix<T>
+<pre>
+array&lt;T&gt;
+matrix&lt;T&gt;
 
-List<T>
-HashMap<K,V>
-HashSet<T>
-Queue<T>
-Stack<T>
-Deque<T>
+List&lt;T&gt;
+HashMap&lt;K,V&gt;
+HashSet&lt;T&gt;
+Queue&lt;T&gt;
+Stack&lt;T&gt;
+Deque&lt;T&gt;
+</pre>
 
-and the following arithmetic operators:
+<h2>Arithmetic Operators</h2>
 
-```text
+<pre>
 +
 -
 *
 /
 %
 **
-```
+</pre>
 
-The language also provides built-in support for:
+<h2>Built-in Mathematical Functions</h2>
 
-```text
+<pre>
 sin
 cos
 tan
@@ -93,93 +123,119 @@ fact
 mean
 median
 variance
+</pre>
+
+<h2>Built-in String Functions</h2>
+
+<pre>
 strlen
 strcat
 substr
-```
+</pre>
 
-and mathematical constants:
+<h2>Mathematical Constants</h2>
 
-```text
+<pre>
 pi
 e
 phi
-```
+</pre>
 
-## Example
+<h2>Example</h2>
 
-```epok
+<pre><code class="language-epok">
 epok main {
 
     const LIMIT = 5
 
     int counter = 0
 
-    while counter < LIMIT:
+    while counter &lt; LIMIT:
 
         print counter
 
         counter += 1
 
     end
-
 }
-```
+</code></pre>
 
-## Usage
+<h2>Usage</h2>
 
-Start the interactive REPL:
+<p>Run a source file:</p>
 
-```bash
-epok.exe
-```
+<pre><code>
+epok.exe run program.epk
+</code></pre>
 
-Execute a source file:
+<p>Compile a source file:</p>
 
-```bash
-epok.exe file.epok
-```
+<pre><code>
+epok.exe compile program.epk
+</code></pre>
 
-Display version information:
+<p>Display version information:</p>
 
-```bash
+<pre><code>
 epok.exe --version
-```
+</code></pre>
 
-Exit the REPL:
+<h2>Stability</h2>
 
-```text
-:quit
-```
+<p>
+EPOK includes thousands of automated tests covering language semantics, type checking, arbitrary-precision arithmetic, generics, traits, collections, modules, concurrency, networking, filesystem operations, package management, native code generation, and runtime behavior.
+</p>
 
-## Stability
+<p>
+The project also includes differential validation infrastructure used to compare expected language behavior against compiled native execution.
+</p>
 
-EPOK has been extensively tested and currently includes more than 1790 automated tests.
+<p>
+Although EPOK 3.0 WS is the most stable EPOK release to date, the language remains under active development.
+</p>
 
-The project includes parser fuzz testing, runtime fuzz testing and a large regression suite covering modules, generics, collections, stream I/O, traits, pattern matching and arbitrary-precision arithmetic.
+<h2>Current Release</h2>
 
-Despite this, the language is still under active development and bugs may exist.
+<p><strong>Public Version:</strong></p>
 
-## Current Release
+<pre>
+EPOK 3.0 WS
+</pre>
 
-Public Version:
+<p><strong>Release Date:</strong></p>
 
-```text
-EPOK Bonsai 2.0
-```
+<pre>
+December 2026
+</pre>
 
-Release Date:
+<p><strong>Internal Version:</strong></p>
 
-```text
-December 1, 2026
-```
+<pre>
+3.0.0
+</pre>
 
-Internal Version:
+<h2>Project Direction</h2>
 
-```text
-0.4.0.0
-```
+<p>
+With the completion of the native backend, standalone distribution, native module system, and self-contained toolchain, the next major goal of the project is the gradual migration of the compiler implementation from Python to Rust.
+</p>
 
-## License
+<p>
+Future development will focus on compiler performance, native toolchain ownership, computational geometry, arbitrary-precision numerical computing, CUDA integration, high-performance rendering technologies, and advanced native tooling built around the EPOK ecosystem.
+</p>
 
+<h2>Platform Disclaimer</h2>
+
+<p>
+EPOK 3.0 WS currently supports <strong>Windows x64 only</strong>.
+</p>
+
+<p>
+The compiler, native runtime, standalone distribution, bundled toolchain, generated executables, and generated modules are currently designed, developed, and tested exclusively for the Windows x64 platform.
+</p>
+
+<h2>License</h2>
+
+<p>
 GNU GPL v3.0
+</p>
