@@ -190,10 +190,6 @@ EPOK includes thousands of automated tests covering language semantics, type che
 The project also includes differential validation infrastructure used to compare expected language behavior against compiled native execution.
 </p>
 
-<p>
-Although EPOK 3.0 WS is the most stable EPOK release to date, the language remains under active development.
-</p>
-
 <h2>Current Release</h2>
 
 <p><strong>Public Version:</strong></p>
