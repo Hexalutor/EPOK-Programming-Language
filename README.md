@@ -199,7 +199,7 @@ Although EPOK 3.0 WS is the most stable EPOK release to date, the language remai
 <p><strong>Public Version:</strong></p>
 
 <pre>
-EPOK 3.0 WS
+EPOK 4.5 OGRE
 </pre>
 
 <p><strong>Release Date:</strong></p>
@@ -211,7 +211,7 @@ December 2026
 <p><strong>Internal Version:</strong></p>
 
 <pre>
-3.0.0
+4.5.0
 </pre>
 
 <h2>Project Direction</h2>
@@ -227,7 +227,7 @@ Future development will focus on compiler performance, native toolchain ownershi
 <h2>Platform Disclaimer</h2>
 
 <p>
-EPOK 3.0 WS currently supports <strong>Windows x64 only</strong>.
+EPOK currently supports <strong>Windows x64 only</strong>.
 </p>
 
 <p>
